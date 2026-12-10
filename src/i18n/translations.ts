@@ -1,0 +1,182 @@
+export type IdiomaApp = 'pt' | 'en' | 'es';
+
+export const TRADUCOES = {
+  pt: {
+    // Perfil e configurações
+    viajantePadrao: 'Viajante Caiçara',
+    exploradorPadrao: 'Explorador da Baixada Santista',
+    salvos: 'Salvos',
+    cidades: 'Cidades',
+    minhaConta: 'Minha conta',
+    alterarFoto: 'Alterar foto de perfil',
+    locaisSalvos: 'Locais salvos (favoritos)',
+    notificacoes: 'Notificações',
+    idioma: 'Idioma',
+    suporte: 'Suporte',
+    guiaAjuda: 'Guia de ajuda & FAQ',
+    ajudaTitulo: 'Ajuda',
+    ajudaTexto:
+      'Use a busca na tela Explora para encontrar cidades e atrações. Toque no coração para salvar favoritos na sua conta.',
+    conta: 'Conta',
+    sairApp: 'Sair do aplicativo',
+    erroFoto: 'Não foi possível salvar a foto de perfil.',
+    erroTitulo: 'Erro',
+    escolherIdiomaTitulo: 'Escolha o idioma',
+    escolherIdiomaSubtitulo: 'Selecione o idioma para turistas',
+    portugues: 'Português',
+    ingles: 'English',
+    espanhol: 'Español',
+    cancelar: 'Cancelar',
+    escolherAvatarTitulo: 'Escolha sua foto de perfil',
+    escolherAvatarSubtitulo: 'Toque em um avatar para salvar na sua conta',
+
+    // Login e Cadastro
+    loginSubtitulo:
+      'Entre na sua conta para explorar as praias, histórias e salvar seus roteiros.',
+    usuarioPlaceholder: 'Usuário',
+    senhaPlaceholder: 'Senha',
+    entrarBtn: 'Entrar',
+    esqueceuSenha: 'Esqueceu sua senha?',
+    cliqueRedefina: 'Clique e redefina',
+    naoTemConta: 'Não tem uma conta?',
+    cadastreSe: 'Cadastre-se',
+    criarContaTitulo: 'Criar sua conta',
+    criarContaSubtitulo:
+      'Cadastre-se para salvar suas atrações favoritas na Baixada Santista.',
+    nomeCompleto: 'Nome completo',
+    nomeUsuario: 'Nome de usuário',
+    emailPlaceholder: 'E-mail',
+    confirmarSenha: 'Confirmar senha',
+    finalizarCadastro: 'Finalizar cadastro',
+    voltarLogin: 'Já tenho conta — Voltar para o login',
+
+    // Explora, Favoritos e Detalhes
+    buscarPlaceholder: 'Buscar cidades ou atrações...',
+    os9Municipios: 'Os 9 municípios',
+    pontosTuristicos: 'pontos turísticos',
+    meusFavoritos: 'Meus Favoritos',
+    locaisSalvosCount: 'locais salvos',
+    verDetalhes: 'Ver detalhes',
+    principaisPontos: 'Principais pontos turísticos',
+  },
+
+  en: {
+    // Profile & settings
+    viajantePadrao: 'Coastal Traveler',
+    exploradorPadrao: 'Baixada Santista Explorer',
+    salvos: 'Saved',
+    cidades: 'Cities',
+    minhaConta: 'My account',
+    alterarFoto: 'Change profile photo',
+    locaisSalvos: 'Saved places (favorites)',
+    notificacoes: 'Notifications',
+    idioma: 'Language',
+    suporte: 'Support',
+    guiaAjuda: 'Help guide & FAQ',
+    ajudaTitulo: 'Help',
+    ajudaTexto:
+      'Use search on the Explore screen to find cities and attractions. Tap the heart to save favorites to your account.',
+    conta: 'Account',
+    sairApp: 'Sign out',
+    erroFoto: 'Could not save the profile photo.',
+    erroTitulo: 'Error',
+    escolherIdiomaTitulo: 'Choose language',
+    escolherIdiomaSubtitulo: 'Select the language for visitors',
+    portugues: 'Português',
+    ingles: 'English',
+    espanhol: 'Español',
+    cancelar: 'Cancel',
+    escolherAvatarTitulo: 'Choose your profile photo',
+    escolherAvatarSubtitulo: 'Tap an avatar to save to your account',
+
+    // Login & Sign up
+    loginSubtitulo:
+      'Sign in to your account to explore beaches, history, and save your itineraries.',
+    usuarioPlaceholder: 'Username',
+    senhaPlaceholder: 'Password',
+    entrarBtn: 'Sign in',
+    esqueceuSenha: 'Forgot your password?',
+    cliqueRedefina: 'Click to reset',
+    naoTemConta: "Don't have an account?",
+    cadastreSe: 'Sign up',
+    criarContaTitulo: 'Create your account',
+    criarContaSubtitulo:
+      'Sign up to save your favorite attractions in Baixada Santista.',
+    nomeCompleto: 'Full name',
+    nomeUsuario: 'Username',
+    emailPlaceholder: 'Email',
+    confirmarSenha: 'Confirm password',
+    finalizarCadastro: 'Complete registration',
+    voltarLogin: 'Already have an account — Back to login',
+
+    // Explore, Favorites & Details
+    buscarPlaceholder: 'Search cities or attractions...',
+    os9Municipios: 'The 9 municipalities',
+    pontosTuristicos: 'attractions',
+    meusFavoritos: 'My Favorites',
+    locaisSalvosCount: 'saved places',
+    verDetalhes: 'See details',
+    principaisPontos: 'Top attractions',
+  },
+
+  es: {
+    // Perfil y configuración
+    viajantePadrao: 'Viajero Costero',
+    exploradorPadrao: 'Explorador de Baixada Santista',
+    salvos: 'Guardados',
+    cidades: 'Ciudades',
+    minhaConta: 'Mi cuenta',
+    alterarFoto: 'Cambiar foto de perfil',
+    locaisSalvos: 'Lugares guardados (favoritos)',
+    notificacoes: 'Notificaciones',
+    idioma: 'Idioma',
+    suporte: 'Soporte',
+    guiaAjuda: 'Guía de ayuda y FAQ',
+    ajudaTitulo: 'Ayuda',
+    ajudaTexto:
+      'Usa la búsqueda en Explorar para encontrar ciudades y atracciones. Toca el corazón para guardar favoritos en tu cuenta.',
+    conta: 'Cuenta',
+    sairApp: 'Cerrar sesión',
+    erroFoto: 'No se pudo guardar la foto de perfil.',
+    erroTitulo: 'Error',
+    escolherIdiomaTitulo: 'Elige el idioma',
+    escolherIdiomaSubtitulo: 'Selecciona el idioma para visitantes',
+    portugues: 'Português',
+    ingles: 'English',
+    espanhol: 'Español',
+    cancelar: 'Cancelar',
+    escolherAvatarTitulo: 'Elige tu foto de perfil',
+    escolherAvatarSubtitulo: 'Toca un avatar para guardarlo en tu cuenta',
+
+    // Inicio de sesión y Registro
+    loginSubtitulo:
+      'Inicia sesión en tu cuenta para explorar playas, historia y guardar tus itinerarios.',
+    usuarioPlaceholder: 'Usuario',
+    senhaPlaceholder: 'Contraseña',
+    entrarBtn: 'Iniciar sesión',
+    esqueceuSenha: '¿Olvidaste tu contraseña?',
+    cliqueRedefina: 'Haz clic y restablece',
+    naoTemConta: '¿No tienes una cuenta?',
+    cadastreSe: 'Regístrate',
+    criarContaTitulo: 'Crea tu cuenta',
+    criarContaSubtitulo:
+      'Regístrate para guardar tus atracciones favoritas en Baixada Santista.',
+    nomeCompleto: 'Nombre completo',
+    nomeUsuario: 'Nombre de usuario',
+    emailPlaceholder: 'Correo electrónico',
+    confirmarSenha: 'Confirmar contraseña',
+    finalizarCadastro: 'Finalizar registro',
+    voltarLogin: 'Ya tengo cuenta — Volver al inicio de sesión',
+
+    // Explorar, Favoritos y Detalles
+    buscarPlaceholder: 'Buscar ciudades o atracciones...',
+    os9Municipios: 'Los 9 municipios',
+    pontosTuristicos: 'puntos turísticos',
+    meusFavoritos: 'Mis Favoritos',
+    locaisSalvosCount: 'lugares guardados',
+    verDetalhes: 'Ver detalles',
+    principaisPontos: 'Principales puntos turísticos',
+  },
+} as const;
+
+export type ChaveTraducao = keyof typeof TRADUCOES.pt;

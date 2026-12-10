@@ -1,0 +1,117 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-29T01:21:00.000Z",
+  "__export_source": "insomnia.desktop.app:v9.0.0",
+  "resources": [
+    {
+      "_id": "wrk_pi_guia_caicara",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "PI_GuiaCaicara_Testes",
+      "description": "Testes da API PHP do aplicativo PI Guia Caiçara",
+      "scope": "collection"
+    },
+    {
+      "_id": "req_1_cadastro",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "1. Cadastrar Usuário",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/cadastro.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Guilherme\",\n  \"usuario\": \"Guilherme_Dev\",\n  \"email\": \"andlopes66387@gmail.com\",\n  \"senha\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_2_login",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "2. Fazer Login",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/login.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"Guilherme_Dev\",\n  \"senha\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_3_add_fav",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "3. Adicionar Favorito",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/favoritos.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario_id\": 3,\n  \"atracao_id\": \"praia-da-enseada\",\n  \"acao\": \"adicionar\"\n}"
+      }
+    },
+    {
+      "_id": "req_4_listar_fav",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "4. Listar Favoritos",
+      "method": "GET",
+      "url": "http://localhost/api-roteiro/favoritos.php?usuario_id=3",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_5_rem_fav",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "5. Remover Favorito",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/favoritos.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario_id\": 3,\n  \"atracao_id\": \"praia-da-enseada\",\n  \"acao\": \"remover\"\n}"
+      }
+    },
+    {
+      "_id": "req_6_foto",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "6. Atualizar Foto de Perfil",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/atualizar_foto.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario_id\": 3,\n  \"foto_perfil\": \"avatar2\"\n}"
+      }
+    },
+    {
+      "_id": "req_7_solicitar_cod",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "7. Solicitar Código Recuperação",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/solicitar_codigo.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"andlopes66387@gmail.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_8_redefinir_senha",
+      "_type": "request",
+      "parentId": "wrk_pi_guia_caicara",
+      "name": "8. Redefinir Senha",
+      "method": "POST",
+      "url": "http://localhost/api-roteiro/redefinir_senha.php",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"andlopes66387@gmail.com\",\n  \"codigo\": \"123456\",\n  \"nova_senha\": \"novaSenha123\"\n}"
+      }
+    }
+  ]
+}
