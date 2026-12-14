@@ -48,20 +48,29 @@ try {
     ":expira_em" => $expiraEm,
   ]);
 
+
+
+
   $mailerClass = "PHPMailer\\PHPMailer\\PHPMailer";
   $mail = new $mailerClass(true);
   $mail->CharSet = "UTF-8";
   $mail->isSMTP();
   $mail->Host = "smtp.gmail.com";
   $mail->SMTPAuth = true;
-  $mail->Username = "andlopes66387@gmail.com";
-  $mail->Password = "ennmwoywnmxrzvwa";
+  $mail->Username = "SEU_EMAIL@gmail.com";
+  $mail->Password = "SUA_SENHA_DE_APP_AQUI sem espaços";
   $mail->SMTPSecure = "tls";
   $mail->Port = 587;
 
-  $mail->setFrom("andlopes66387@gmail.com", "Roteiro Caiçara");
+  $mail->setFrom("SEU_EMAIL@gmail.com", "Roteiro Caiçara");
   $mail->addAddress($usuario["email"], $usuario["nome"] ?? "");
 
+
+
+
+
+
+  
   $mail->isHTML(true);
   $mail->Subject = "Seu código de recuperação de senha - Roteiro Caiçara";
   $mail->Body = '

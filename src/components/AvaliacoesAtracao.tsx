@@ -21,6 +21,7 @@ type AvaliacaoItem = {
     nota: number;
     comentario: string;
     uteis: number;
+    usuario_marcou_util?: number | boolean;
     criado_em: string;
 };
 
@@ -122,21 +123,31 @@ export default function AvaliacoesAtracao({ atracaoId }: { atracaoId: string }) 
     const [editandoId, setEditandoId] = useState<number | null>(null);
     const [enviando, setEnviando] = useState(false);
 
-    const carregarAvaliacoes = useCallback(async () => {
-        try {
-            const resp = await fetch(
-                `${API_BASE_URL}/avaliacoes.php?atracao_id=${encodeURIComponent(atracaoId)}`
-            );
-            const dados = await resp.json();
-            if (Array.isArray(dados)) {
-                setAvaliacoes(dados);
-            }
-        } catch {
-            // Falha silenciosa se offline
-        } finally {
-            setCarregando(false);
-        }
-    }, [atracaoId]);
+
+
+
+
+  const carregarAvaliacoes = useCallback(async () => {
+    try {
+      const uid = usuario?.id ? `&usuario_id=${usuario.id}` : '';
+      const resp = await fetch(
+        `${API_BASE_URL}/avaliacoes.php?atracao_id=${encodeURIComponent(atracaoId)}${uid}`
+      );
+      const dados = await resp.json();
+      if (Array.isArray(dados)) {
+        setAvaliacoes(dados);
+      }
+    } catch {
+      // Falha silenciosa se offline
+    } finally {
+      setCarregando(false);
+    }
+  }, [atracaoId, usuario?.id]);
+
+
+
+
+
 
     useEffect(() => {
         carregarAvaliacoes();
@@ -238,22 +249,47 @@ export default function AvaliacoesAtracao({ atracaoId }: { atracaoId: string }) 
         ]);
     };
 
-    const marcarUtil = async (avaliacaoId: number) => {
-        setAvaliacoes((prev) =>
-            prev.map((item) =>
-                item.id === avaliacaoId ? { ...item, uteis: Number(item.uteis) + 1 } : item
-            )
-        );
-        try {
-            await fetch(`${API_BASE_URL}/avaliacoes.php`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ acao: 'util', avaliacao_id: avaliacaoId }),
-            });
-        } catch {
-            // Ignora erro de rede no like
-        }
-    };
+
+
+
+
+  const marcarUtil = async (avaliacaoId: number) => {
+    if (!usuario) {
+      Alert.alert(txt.loginNecessarioTitulo, txt.loginNecessarioTexto);
+      return;
+    }
+
+    setAvaliacoes((prev) =>
+      prev.map((item) => {
+        if (item.id !== avaliacaoId) return item;
+        const jaMarcado = Boolean(Number(item.usuario_marcou_util));
+        return {
+          ...item,
+          usuario_marcou_util: jaMarcado ? 0 : 1,
+          uteis: jaMarcado ? Math.max(Number(item.uteis) - 1, 0) : Number(item.uteis) + 1,
+        };
+      })
+    );
+
+    try {
+      await fetch(`${API_BASE_URL}/avaliacoes.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          acao: 'util',
+          avaliacao_id: avaliacaoId,
+          usuario_id: usuario.id,
+        }),
+      });
+    } catch {
+      // Ignora erro de rede
+    }
+  };
+
+
+
+
+
 
     const total = avaliacoes.length;
     const somaNotas = avaliacoes.reduce((acc, item) => acc + Number(item.nota), 0);
@@ -366,8 +402,16 @@ export default function AvaliacoesAtracao({ atracaoId }: { atracaoId: string }) 
             ) : total === 0 ? (
                 <Text style={styles.semComentarios}>{txt.semComentarios}</Text>
             ) : (
+
+
+
+
+
+
                 avaliacoes.map((item) => {
                     const ehDoUsuario = usuario && Number(item.usuario_id) === Number(usuario.id);
+                    const jaMarcouUtil = Boolean(Number(item.usuario_marcou_util));
+
                     return (
                         <View
                             key={item.id}
@@ -415,11 +459,20 @@ export default function AvaliacoesAtracao({ atracaoId }: { atracaoId: string }) 
                             <Text style={styles.comentarioTexto}>{item.comentario}</Text>
 
                             <TouchableOpacity
-                                style={styles.botaoUtil}
+                                style={[styles.botaoUtil, jaMarcouUtil && styles.botaoUtilAtivo]}
                                 onPress={() => marcarUtil(item.id)}
                             >
-                                <Ionicons name="thumbs-up-outline" size={14} color={COLORS.textoSuave} />
-                                <Text style={styles.botaoUtilTexto}>
+                                <Ionicons
+                                    name={jaMarcouUtil ? 'thumbs-up' : 'thumbs-up-outline'}
+                                    size={14}
+                                    color={jaMarcouUtil ? COLORS.azulMarinho : COLORS.textoSuave}
+                                />
+                                <Text
+                                    style={[
+                                        styles.botaoUtilTexto,
+                                        jaMarcouUtil && styles.botaoUtilTextoAtivo,
+                                    ]}
+                                >
                                     {txt.util} ({item.uteis})
                                 </Text>
                             </TouchableOpacity>
@@ -430,6 +483,11 @@ export default function AvaliacoesAtracao({ atracaoId }: { atracaoId: string }) 
         </View>
     );
 }
+
+
+
+
+
 
 const styles = StyleSheet.create({
     card: {
@@ -621,4 +679,14 @@ const styles = StyleSheet.create({
         color: COLORS.textoSuave,
         fontWeight: '600',
     },
+
+      botaoUtilAtivo: {
+    backgroundColor: '#E1F1FA',
+    borderColor: COLORS.azulClaro,
+  },
+  botaoUtilTextoAtivo: {
+    color: COLORS.azulMarinho,
+    fontWeight: '700',
+  },
+
 });
